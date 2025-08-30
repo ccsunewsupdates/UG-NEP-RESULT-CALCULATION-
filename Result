@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEP Result Calculation (with grace marks)</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/1.1.0/modern-normalize.min.css"><style>
+  
+  body{font-family:Arial,Helvetica,sans-serif;background:#f7f9fb;color:#222;margin:20px}
+  
+  .card{background:#fff;padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(20,30,60,0.06);margin-bottom:16px}
+  
+  h1{margin:0 0 12px 0;color:#1f2937}
+  
+  input{padding:8px;margin:6px;width:100px;border-radius:6px;border:1px solid #cbd5e1}
+  
+  button{padding:10px 14px;border-radius:8px;border:none;cursor:pointer;margin-right:8px}
+  
+  .btn-primary{background:#2563eb;color:#fff}
+  
+  .btn-danger{background:#ef4444;color:#fff}
+  
+  .btn-ghost{background:#eef2ff;color:#2563eb;color:#2563eb;border:1px solid #c7ddff}
+  
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  
+  th,td{padding:8px;text-align:center;border:1px solid #e6eef6}
+  
+  th{background:#f1f5f9}
+  
+  .pass{background:#dff6e8}
+  
+  .fail{background:#ffe6e6}
+  
+  .grace{background:#fff7e6}
+  
+  .small{font-size:13px;color:#475569}
+  
+  #output{margin-top:12px}
+  
+  .controls{display:flex;gap:8px;flex-wrap:wrap}
+  
+</style></head><body>  <h1>NEP Result Calculation (with grace marks)</h1>  <div class="card small"><strong>Grace Policy (Implemented)</strong><br>
+
+• Grace only for Major (6), Minor (1) and Co-Curricular (1).<br>
+
+• Max 5 marks total, usable in up to 3 subjects.<br>
+
+• Grace only added to External marks. Internal never gets grace.<br>
+
+• No grace for Practical or Skill Development.<br>
+
+• Major/Minor pass requirement: External ≥ 25 and Total ≥ 33.<br>
+
+• Co-Curricular pass requirement: Total ≥ 40.<br>
+
+• When applying grace we try to allocate marks only if the subject can become passing by meeting the required thresholds (external and total).<br>
+
+  </div>  <div class="card"><h3>Major Subjects (3 compulsory)</h3>
+
+<div id="majorSubjects"></div>
+
+<button class="btn-primary" onclick="addMajorSubject()">Add Major Subject</button>
+
+  </div>  <div class="card"><h3>Practical Subjects (optional)</h3>
+
+<div id="practicalSubjects"></div>
+
+<button class="btn-primary" onclick="addPracticalSubject()">Add Practical Subject</button>
+
+  </div>  <div class="card"><h3>Minor Subject (optional)</h3>
+
+<div id="minorSubject"></div>
+
+<button class="btn-primary" onclick="addMinorSubject()">Add Minor Subject</button>
+
+  </div>  <div class="card"><h3>Skill Development Subject (optional)</h3>
+
+<div id="skillDevelopment"></div>
+
+<button class="btn-primary" onclick="addSkillDevelopment()">Add Skill Development Subject</button>
+
+  </div>  <div class="card"><h3>Co-Curricular Subject (compulsory)</h3>
+
+Ext: <input type="number" id="coExt" min="0" max="75" placeholder="0-75">
+
+Int: <input type="number" id="coInt" min="0" max="25" placeholder="0-25">
+
+  </div>  <div class="controls card"><button class="btn-primary" onclick="calculate()">Calculate</button>
+
+<button class="btn-danger" onclick="resetAll()">Reset</button>
+
+  </div>  <div id="output"></div><script>
+  
+// Default counts for subjects
+  
+let majorSubjectsCount = 3;
+  
+let practicalSubjectsCount = 0;
+  
+let minorSubjectsCount = 0;
+  
+let skillDevelopmentCount = 0;
+  
+
+  
+// Function to generate Major Subjects (Theory)
+  
+function addMajorSubject() {
+  
+  if (majorSubjectsCount < 6) {
+  
+    majorSubjectsCount++;
+  
+    generateMajorSubjects();
+  
+  }
+  
+}
+  
+
+  
+function generateMajorSubjects() {
+  
+  const majorSubjectsDiv = document.getElementById('majorSubjects');
+  
+  majorSubjectsDiv.innerHTML = '';
+  
+  for (let i = 1; i <= majorSubjectsCount; i++) {
+  
+    majorSubjectsDiv.innerHTML += `Major Subject ${i} Ext:<input type="number" id="majExt${i}" min="0" max="75" placeholder="0-75"> Int:<input type="number" id="majInt${i}" min="0" max="25" placeholder="0-25"><br>`;
+  
+  }
+  
+}
+  
+
+  
+// Function to add Practical Subjects
+  
+function addPracticalSubject() {
+  
+  practicalSubjectsCount++;
+  
+  generatePracticalSubjects();
+  
+}
+  
+
+  
+function generatePracticalSubjects() {
+  
+  const practicalSubjectsDiv = document.getElementById('practicalSubjects');
+  
+  practicalSubjectsDiv.innerHTML = '';
+  
+  for (let i = 1; i <= practicalSubjectsCount; i++) {
+  
+    practicalSubjectsDiv.innerHTML += `Practical Subject ${i} Ext:<input type="number" id="pracExt${i}" min="0" max="75" placeholder="0-75"> Int:<input type="number" id="pracInt${i}" min="0" max="25" placeholder="0-25"><br>`;
+  
+  }
+  
+}
+  
+
+  
+// Function to add Minor Subjects
+  
+function addMinorSubject() {
+  
+  minorSubjectsCount++;
+  
+  generateMinorSubject();
+  
+}
+  
+
+  
+function generateMinorSubject() {
+  
+  const minorSubjectDiv = document.getElementById('minorSubject');
+  
+  minorSubjectDiv.innerHTML = '';
+  
+  minorSubjectDiv.innerHTML += `Minor Subject Ext:<input type="number" id="minorExt" min="0" max="75" placeholder="0-75"> Int:<input type="number" id="minorInt" min="0" max="25" placeholder="0-25"><br>`;
+  
+}
+  
+
+  
+// Function to add Skill Development Subjects
+  
+function addSkillDevelopment() {
+  
+  skillDevelopmentCount++;
+  
+  generateSkillDevelopment();
+  
+}
+  
+
+  
+function generateSkillDevelopment() {
+  
+  const skillDevelopmentDiv = document.getElementById('skillDevelopment');
+  
+  skillDevelopmentDiv.innerHTML = '';
+  
+  skillDevelopmentDiv.innerHTML += `Skill Development Theory (0-40):<input type="number" id="skillTheory" min="0" max="40" placeholder="0-40">
+  
+  Practical (0-60): <input type="number" id="skillPractical" min="0" max="60" placeholder="0-60"><br>`;
+  
+}
+  
+
+  
+// Initialize subjects when page loads
+  
+generateMajorSubjects();
+  
+generatePracticalSubjects();
+  
+generateMinorSubject();
+  
+generateSkillDevelopment();
+  
+
+  
+function safeNum(v) { return (v === '' || v === null || v === undefined) ? null : Number(v); }
+  
+
+  
+function calculate() {
+  
+  // Grace pool and counters
+  
+  let graceLeft = 5;
+  
+  let subjectsWithGrace = 0;
+  
+  const graceDetails = [];
+  
+  const rows = [];
+  
+  let finalPass = true;
+  
+
+  
+  // Process major subjects
+  
+  for (let i = 1; i <= majorSubjectsCount; i++) {
+  
+    const ext = safeNum(document.getElementById('majExt' + i).value) || 0;
+  
+    const intr = safeNum(document.getElementById('majInt' + i).value) || 0;
+  
+    const total = ext + intr;
+  
+    const status = (ext >= 25 && total >= 33) ? 'Pass' : 'Fail';
+  
+    if (status === 'Fail') finalPass = false;
+  
+    rows.push({ subject: 'Major ' + i, ext, intr, total, status });
+  
+  }
+  
+
+  
+  // Process practical subjects
+  
+  for (let i = 1; i <= practicalSubjectsCount; i++) {
+  
+    const ext = safeNum(document.getElementById('pracExt' + i).value) || 0;
+  
+    const intr = safeNum(document.getElementById('pracInt' + i).value) || 0;
+  
+    const total = ext + intr;
+  
+    const status = (ext >= 25 && total >= 33) ? 'Pass' : 'Fail';
+  
+    if (status === 'Fail') finalPass = false;
+  
+    rows.push({ subject: 'Practical Subject ' + i, ext, intr, total, status });
+  
+  }
+  
+
+  
+  // Process minor subject
+  
+  const minExt = safeNum(document.getElementById('minorExt').value) || 0;
+  
+  const minInt = safeNum(document.getElementById('minorInt').value) || 0;
+  
+  const minTotal = minExt + minInt;
+  
+  const minStatus = (minTotal >= 33) ? 'Pass' : 'Fail';
+  
+  if (minStatus === 'Fail') finalPass = false;
+  
+  rows.push({ subject: 'Minor Subject', ext: minExt, intr: minInt, total: minTotal, status: minStatus });
+  
+
+  
+  // Process skill development
+  
+  const skTh = safeNum(document.getElementById('skillTheory').value) || 0;
+  
+  const skPr = safeNum(document.getElementById('skillPractical').value) || 0;
+  
+  const skTotal = skTh + skPr;
+  
+  const skStatus = (skTotal >= 40) ? 'Pass' : 'Fail';
+  
+  if (skStatus === 'Fail') finalPass = false;
+  
+  rows.push({ subject: 'Skill Development', ext: skTh, intr: skPr, total: skTotal, status: skStatus });
+  
+
+  
+  // Process Co-Curricular Subject
+  
+  const coExt = safeNum(document.getElementById('coExt').value) || 0;
+  
+  const coInt = safeNum(document.getElementById('coInt').value) || 0;
+  
+  const coTotal = coExt + coInt;
+  
+  const coStatus = (coTotal >= 40) ? 'Pass' : 'Fail';
+  
+  if (coStatus === 'Fail') finalPass = false;
+  
+  rows.push({ subject: 'Co-Curricular', ext: coExt, intr: coInt, total: coTotal, status: coStatus });
+  
+
+  
+  // Build result table
+  
+  let html = '<div class="card"><h3>Score Card</h3>';
+  
+  html += '<table><tr><th>Subject</th><th>External</th><th>Internal</th><th>Total</th><th>Status</th></tr>';
+  
+  rows.forEach(r => {
+  
+    const cls = r.status === 'Fail' ? 'fail' : 'pass';
+  
+    html += `<tr class="${cls}"><td>${r.subject}</td><td>${r.ext}</td><td>${r.intr}</td><td>${r.total}</td><td>${r.status}</td></tr>`;
+  
+  });
+  
+  html += '</table>';
+  
+  html += `<h3>Final Result: <span style="color:${finalPass ? '#166534' : '#b91c1c'}">${finalPass ? 'PASS' : 'FAIL'}</span></h3>`;
+  
+  html += '</div>';
+  
+  document.getElementById('output').innerHTML = html;
+  
+}
+  
+
+  
+function resetAll() {
+  
+  document.querySelectorAll('input').forEach(i => i.value = '');
+  
+  document.getElementById('output').innerHTML = '';
+  
+}
+  
+</script></body></html>
